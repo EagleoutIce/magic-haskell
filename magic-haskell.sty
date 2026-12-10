@@ -416,7 +416,8 @@
 
 % a tight ligature moves its characters closer together, like the ligatures
 % of programming fonts, but keeps their width, so columns align; '=' keeps
-% its distance, '>>=' would look like one wide arrow
+% its distance, '>>=' would look like one wide arrow; a zero kern keeps the
+% font from forming its own ligature ('>=' as a curly greater-equal)
 \def\mhsLigatureKern{.12em}
 \newcommand*\mhsTightLigature[1]{\mhs@map\mhs@tighten{#1}\let\mhs@disp\mhs@out
   \mhs@map\mhs@apart{#1}\let\mhs@plain\mhs@out\mhs@len{#1}%
@@ -425,7 +426,7 @@
     \noexpand\else\unexpanded\expandafter{\mhs@plain}\noexpand\fi}}\mhs@disp}
 \def\mhs@last{}
 \def\mhs@tighten#1{\edef\mhs@out{\mhs@out\ifx\mhs@out\@empty\else
-  \if=#1\else\if=\mhs@last\else\noexpand\kern-\noexpand\mhsLigatureKern\fi\fi\fi#1}\def\mhs@last{#1}}
+  \if=#1\noexpand\kern\z@\else\if=\mhs@last\noexpand\kern\z@\else\noexpand\kern-\noexpand\mhsLigatureKern\fi\fi\fi#1}\def\mhs@last{#1}}
 \mhsLigature{->}{->}          \mhsLigature{<-}{<-}
 \mhsLigature{=>}{=>}          \mhsLigature{::}{::}
 \mhsLigature{==}{=\kern.1pt=} \mhsLigature{>>}{>\kern-.1pt>}
